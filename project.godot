@@ -8,10 +8,28 @@
 
 config_version=4
 
+_global_script_classes=[ {
+"base": "Node",
+"class": "PahoClient",
+"language": "GDScript",
+"path": "res://addons/GDPaho/PahoClient.gd"
+} ]
+_global_script_class_icons={
+"PahoClient": "res://addons/GDPaho/icon.png"
+}
+
 [application]
 
 config/name="sielcon-cartel-premios"
 config/icon="res://icon.png"
+
+[autoload]
+
+GDPaho="*res://addons/GDPaho/GDPahoUtils.gd"
+
+[editor_plugins]
+
+enabled=PoolStringArray( "res://addons/GDPaho/plugin.cfg" )
 
 [gui]
 

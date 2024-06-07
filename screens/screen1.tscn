@@ -2,13 +2,13 @@
 
 [ext_resource path="res://assets/animations/monedas con cinta/monedas con cinta.tres" type="SpriteFrames" id=1]
 [ext_resource path="res://assets/images/trama.png" type="Texture" id=2]
-[ext_resource path="res://assets/images/titulo_der.png" type="Texture" id=3]
-[ext_resource path="res://assets/images/titulo_izq.png" type="Texture" id=4]
-[ext_resource path="res://assets/images/info_line.png" type="Texture" id=5]
-[ext_resource path="res://assets/images/titulo_max.png" type="Texture" id=6]
-[ext_resource path="res://assets/images/odometro_pant1.png" type="Texture" id=7]
-[ext_resource path="res://assets/images/titulo_centro.png" type="Texture" id=8]
-[ext_resource path="res://assets/fonts/bitmap/source-serif_150/source-serif_150.fnt" type="BitmapFont" id=9]
+[ext_resource path="res://assets/images/screen1/titulo_der.png" type="Texture" id=3]
+[ext_resource path="res://assets/images/screen1/titulo_izq.png" type="Texture" id=4]
+[ext_resource path="res://assets/images/screen1/info_line.png" type="Texture" id=5]
+[ext_resource path="res://assets/images/screen1/titulo_max.png" type="Texture" id=6]
+[ext_resource path="res://assets/images/screen1/odometro_pant1.png" type="Texture" id=7]
+[ext_resource path="res://assets/images/screen1/titulo_centro.png" type="Texture" id=8]
+[ext_resource path="res://assets/fonts/bitmap/screen1/source-serif_150/source-serif_150.fnt" type="BitmapFont" id=9]
 [ext_resource path="res://assets/fonts/vector/times/timesbd.ttf" type="DynamicFontData" id=10]
 
 [sub_resource type="DynamicFont" id=1]
@@ -40,7 +40,7 @@ stretch_mode = 7
 [node name="Monedas" type="AnimatedSprite" parent="."]
 position = Vector2( 48, -162 )
 frames = ExtResource( 1 )
-frame = 265
+frame = 131
 playing = true
 centered = false
 

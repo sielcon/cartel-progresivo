@@ -1,0 +1,327 @@
+[gd_scene load_steps=13 format=2]
+
+[ext_resource path="res://assets/animations/monedas con cinta/monedas con cinta.tres" type="SpriteFrames" id=1]
+[ext_resource path="res://assets/images/trama.png" type="Texture" id=2]
+[ext_resource path="res://assets/images/screen2/fdo_titulo_centro.png" type="Texture" id=3]
+[ext_resource path="res://assets/images/screen2/fdo_titulo_der.png" type="Texture" id=4]
+[ext_resource path="res://assets/images/screen2/fdo_odom_chico.png" type="Texture" id=5]
+[ext_resource path="res://assets/images/screen2/fdo_titulo_Izq.png" type="Texture" id=6]
+[ext_resource path="res://assets/fonts/vector/times/timesbd.ttf" type="DynamicFontData" id=7]
+[ext_resource path="res://assets/fonts/bitmap/screen2/hobo_82 rojo/hobo_82.fnt" type="BitmapFont" id=8]
+[ext_resource path="res://assets/fonts/bitmap/screen2/hobo_82 verde/hobo_82.fnt" type="BitmapFont" id=9]
+[ext_resource path="res://assets/fonts/bitmap/screen2/hobo_82 purpura/hobo_82.fnt" type="BitmapFont" id=10]
+[ext_resource path="res://assets/fonts/bitmap/screen2/Source-serif_200/Source Serif_200.fnt" type="BitmapFont" id=11]
+
+[sub_resource type="DynamicFont" id=1]
+size = 38
+use_filter = true
+font_data = ExtResource( 7 )
+
+[node name="Screen2" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+rect_pivot_offset = Vector2( -1152, -180 )
+
+[node name="Background" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0, 0, 0, 1 )
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="Trama" type="TextureRect" parent="Background"]
+modulate = Color( 4, 4, 4, 1 )
+anchor_left = -0.0916667
+anchor_top = -0.0916667
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource( 2 )
+expand = true
+stretch_mode = 7
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="MonedasI" type="AnimatedSprite" parent="."]
+position = Vector2( 16, -72 )
+frames = ExtResource( 1 )
+frame = 224
+playing = true
+centered = false
+
+[node name="MonedasD" type="AnimatedSprite" parent="."]
+position = Vector2( 1712, -72 )
+frames = ExtResource( 1 )
+frame = 289
+playing = true
+centered = false
+
+[node name="PremioMaximo" type="NinePatchRect" parent="."]
+anchor_left = 0.0583333
+anchor_top = 0.0666667
+anchor_right = 0.933333
+anchor_bottom = 0.35
+texture = ExtResource( 5 )
+region_rect = Rect2( 16, 6, 1471, 329 )
+patch_margin_left = 107
+patch_margin_top = 89
+patch_margin_right = 108
+patch_margin_bottom = 137
+__meta__ = {
+"_edit_group_": true,
+"_edit_use_anchors_": true
+}
+
+[node name="Titulo" type="Control" parent="PremioMaximo"]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -136.0
+margin_top = -47.0
+margin_right = 136.0
+margin_bottom = 16.0
+mouse_filter = 1
+__meta__ = {
+"_edit_group_": true,
+"_edit_use_anchors_": true,
+"_editor_description_": ""
+}
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PremioMaximo/Titulo"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_constants/separation = 0
+
+[node name="FdoTituloIzq" type="TextureRect" parent="PremioMaximo/Titulo/HBoxContainer"]
+margin_right = 9.0
+margin_bottom = 63.0
+texture = ExtResource( 6 )
+
+[node name="FdoTituloCentro" type="TextureRect" parent="PremioMaximo/Titulo/HBoxContainer"]
+margin_left = 9.0
+margin_right = 257.0
+margin_bottom = 63.0
+size_flags_horizontal = 3
+texture = ExtResource( 3 )
+expand = true
+stretch_mode = 2
+
+[node name="FdoTituloDer" type="TextureRect" parent="PremioMaximo/Titulo/HBoxContainer"]
+margin_left = 257.0
+margin_right = 272.0
+margin_bottom = 63.0
+texture = ExtResource( 4 )
+
+[node name="Label" type="Label" parent="PremioMaximo/Titulo"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_top = -8.99996
+margin_right = 117.0
+margin_bottom = 44.0
+rect_scale = Vector2( 0.7, 0.7 )
+custom_fonts/font = ExtResource( 8 )
+text = "maximo"
+align = 1
+valign = 1
+uppercase = true
+
+[node name="Label" type="Label" parent="PremioMaximo"]
+anchor_left = 0.0714286
+anchor_top = -0.0143369
+anchor_right = 0.933214
+anchor_bottom = 0.840323
+margin_right = 76.2001
+margin_bottom = 12.55
+rect_scale = Vector2( 0.95, 0.95 )
+custom_fonts/font = ExtResource( 11 )
+text = "R$ 88.888.999,99"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="PremioMayor" type="NinePatchRect" parent="."]
+anchor_left = 0.108333
+anchor_top = 0.375
+anchor_right = 0.883333
+anchor_bottom = 0.675
+texture = ExtResource( 5 )
+region_rect = Rect2( 16, 6, 1471, 329 )
+patch_margin_left = 107
+patch_margin_top = 89
+patch_margin_right = 108
+patch_margin_bottom = 137
+__meta__ = {
+"_edit_group_": true,
+"_edit_use_anchors_": true
+}
+
+[node name="Titulo" type="Control" parent="PremioMayor"]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -136.0
+margin_top = -47.0
+margin_right = 136.0
+margin_bottom = 16.0
+mouse_filter = 1
+__meta__ = {
+"_edit_group_": true,
+"_edit_use_anchors_": true,
+"_editor_description_": ""
+}
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PremioMayor/Titulo"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_constants/separation = 0
+
+[node name="FdoTituloIzq" type="TextureRect" parent="PremioMayor/Titulo/HBoxContainer"]
+margin_right = 9.0
+margin_bottom = 63.0
+texture = ExtResource( 6 )
+
+[node name="FdoTituloCentro" type="TextureRect" parent="PremioMayor/Titulo/HBoxContainer"]
+margin_left = 9.0
+margin_right = 257.0
+margin_bottom = 63.0
+size_flags_horizontal = 3
+texture = ExtResource( 3 )
+expand = true
+stretch_mode = 2
+
+[node name="FdoTituloDer" type="TextureRect" parent="PremioMayor/Titulo/HBoxContainer"]
+margin_left = 257.0
+margin_right = 272.0
+margin_bottom = 63.0
+texture = ExtResource( 4 )
+
+[node name="Label" type="Label" parent="PremioMayor/Titulo"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_top = -8.99996
+margin_right = 117.0
+margin_bottom = 44.0
+rect_scale = Vector2( 0.7, 0.7 )
+custom_fonts/font = ExtResource( 9 )
+text = "mayor"
+align = 1
+valign = 1
+uppercase = true
+
+[node name="Label" type="Label" parent="PremioMayor"]
+anchor_left = 0.0842697
+anchor_top = -0.0143369
+anchor_right = 0.921524
+anchor_bottom = 0.840323
+margin_right = 62.75
+margin_bottom = 12.55
+rect_scale = Vector2( 0.95, 0.95 )
+custom_fonts/font = ExtResource( 11 )
+text = "R$ 88.999,99"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": true,
+"_editor_description_": ""
+}
+
+[node name="PremioGrande" type="NinePatchRect" parent="."]
+anchor_left = 0.108333
+anchor_top = 0.7
+anchor_right = 0.883333
+anchor_bottom = 0.983333
+texture = ExtResource( 5 )
+region_rect = Rect2( 16, 6, 1471, 329 )
+patch_margin_left = 107
+patch_margin_top = 89
+patch_margin_right = 108
+patch_margin_bottom = 137
+__meta__ = {
+"_edit_group_": true,
+"_edit_use_anchors_": true
+}
+
+[node name="Titulo" type="Control" parent="PremioGrande"]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -136.0
+margin_top = -47.0
+margin_right = 136.0
+margin_bottom = 16.0
+mouse_filter = 1
+__meta__ = {
+"_edit_group_": true,
+"_edit_use_anchors_": true,
+"_editor_description_": ""
+}
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PremioGrande/Titulo"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_constants/separation = 0
+
+[node name="FdoTituloIzq" type="TextureRect" parent="PremioGrande/Titulo/HBoxContainer"]
+margin_right = 9.0
+margin_bottom = 63.0
+texture = ExtResource( 6 )
+
+[node name="FdoTituloCentro" type="TextureRect" parent="PremioGrande/Titulo/HBoxContainer"]
+margin_left = 9.0
+margin_right = 257.0
+margin_bottom = 63.0
+size_flags_horizontal = 3
+texture = ExtResource( 3 )
+expand = true
+stretch_mode = 2
+
+[node name="FdoTituloDer" type="TextureRect" parent="PremioGrande/Titulo/HBoxContainer"]
+margin_left = 257.0
+margin_right = 272.0
+margin_bottom = 63.0
+texture = ExtResource( 4 )
+
+[node name="Label" type="Label" parent="PremioGrande/Titulo"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_top = -8.99996
+margin_right = 117.0
+margin_bottom = 44.0
+rect_scale = Vector2( 0.7, 0.7 )
+custom_fonts/font = ExtResource( 10 )
+text = "grande"
+align = 1
+valign = 1
+uppercase = true
+
+[node name="Label" type="Label" parent="PremioGrande"]
+anchor_left = 0.0842697
+anchor_top = -0.0143369
+anchor_right = 0.921524
+anchor_bottom = 0.840323
+margin_right = 62.75
+margin_bottom = 12.55
+rect_scale = Vector2( 0.95, 0.95 )
+custom_fonts/font = ExtResource( 11 )
+text = "R$ 88.999,99"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": true,
+"_editor_description_": ""
+}
+
+[node name="Label" type="Label" parent="."]
+anchor_left = 0.0833333
+anchor_top = 0.943519
+anchor_right = 0.916667
+anchor_bottom = 1.0
+custom_colors/font_color = Color( 1, 0.870588, 0, 1 )
+custom_fonts/font = SubResource( 1 )
+text = "RANGOS - MAXIMO R$ 1500 a R$ 3000 - MAYOR R$ 150 a R$ 300 - GRANDE R$ 15 a R$ 30"
+align = 1
+valign = 1
+clip_text = true
+__meta__ = {
+"_edit_use_anchors_": true
+}

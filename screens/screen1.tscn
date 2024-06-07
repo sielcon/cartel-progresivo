@@ -1,0 +1,146 @@
+[gd_scene load_steps=12 format=2]
+
+[ext_resource path="res://assets/animations/monedas con cinta/monedas con cinta.tres" type="SpriteFrames" id=1]
+[ext_resource path="res://assets/images/trama.png" type="Texture" id=2]
+[ext_resource path="res://assets/images/titulo_der.png" type="Texture" id=3]
+[ext_resource path="res://assets/images/titulo_izq.png" type="Texture" id=4]
+[ext_resource path="res://assets/images/info_line.png" type="Texture" id=5]
+[ext_resource path="res://assets/images/titulo_max.png" type="Texture" id=6]
+[ext_resource path="res://assets/images/odometro_pant1.png" type="Texture" id=7]
+[ext_resource path="res://assets/images/titulo_centro.png" type="Texture" id=8]
+[ext_resource path="res://assets/fonts/bitmap/source-serif_150/source-serif_150.fnt" type="BitmapFont" id=9]
+[ext_resource path="res://assets/fonts/vector/times/timesbd.ttf" type="DynamicFontData" id=10]
+
+[sub_resource type="DynamicFont" id=1]
+size = 54
+use_filter = true
+font_data = ExtResource( 10 )
+
+[node name="Screen1" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Background" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0, 0, 0, 1 )
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="Trama" type="TextureRect" parent="Background"]
+modulate = Color( 4, 4, 4, 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 48.0
+texture = ExtResource( 2 )
+expand = true
+stretch_mode = 7
+
+[node name="Monedas" type="AnimatedSprite" parent="."]
+position = Vector2( 48, -162 )
+frames = ExtResource( 1 )
+frame = 265
+playing = true
+centered = false
+
+[node name="Titulo" type="Control" parent="."]
+anchor_left = 0.45
+anchor_top = 0.0916667
+anchor_right = 0.991667
+anchor_bottom = 0.301852
+mouse_filter = 1
+__meta__ = {
+"_edit_group_": true,
+"_editor_description_": ""
+}
+
+[node name="Banner" type="HBoxContainer" parent="Titulo"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_constants/separation = 0
+
+[node name="TituloIzq" type="TextureRect" parent="Titulo/Banner"]
+margin_right = 349.0
+margin_bottom = 227.0
+texture = ExtResource( 4 )
+
+[node name="TituloCentro" type="TextureRect" parent="Titulo/Banner"]
+margin_left = 349.0
+margin_right = 735.0
+margin_bottom = 227.0
+size_flags_horizontal = 3
+texture = ExtResource( 8 )
+expand = true
+
+[node name="TituloDer" type="TextureRect" parent="Titulo/Banner"]
+margin_left = 735.0
+margin_right = 1040.0
+margin_bottom = 227.0
+texture = ExtResource( 3 )
+
+[node name="Titulo" type="TextureRect" parent="Titulo"]
+anchor_left = 0.169231
+anchor_top = -0.0396476
+anchor_right = 0.878846
+anchor_bottom = 0.806167
+texture = ExtResource( 6 )
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="Premio" type="NinePatchRect" parent="."]
+anchor_left = 0.291667
+anchor_top = 0.6
+anchor_right = 0.991667
+anchor_bottom = 0.858333
+texture = ExtResource( 7 )
+patch_margin_left = 110
+patch_margin_top = 60
+patch_margin_right = 112
+patch_margin_bottom = 62
+__meta__ = {
+"_edit_group_": true,
+"_edit_use_anchors_": true
+}
+
+[node name="Label" type="Label" parent="Premio"]
+anchor_left = 0.0714286
+anchor_top = 0.182796
+anchor_right = 0.928571
+anchor_bottom = 0.856631
+custom_fonts/font = ExtResource( 9 )
+text = "R$ 88.888.999,99"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="Infoline" type="NinePatchRect" parent="."]
+anchor_left = 0.283333
+anchor_top = 0.933333
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource( 5 )
+patch_margin_left = 60
+patch_margin_top = 10
+patch_margin_right = 60
+patch_margin_bottom = 4
+__meta__ = {
+"_edit_group_": true,
+"_edit_use_anchors_": true
+}
+
+[node name="Label" type="Label" parent="Infoline"]
+anchor_left = 0.0465116
+anchor_right = 0.953488
+anchor_bottom = 1.0
+custom_colors/font_color = Color( 0.482353, 0.12549, 0.0431373, 1 )
+custom_fonts/font = SubResource( 1 )
+text = "RANGO - R$ 1500 a R$ 3000"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": true
+}

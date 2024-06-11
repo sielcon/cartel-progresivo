@@ -2,7 +2,7 @@ shader_type canvas_item;
 
 uniform float shine_power: hint_range(-1.0, 10.0, 0.01) = 0.1;
 uniform float line_width: hint_range(0.0, 2.0, 0.01) = 0.1;
-uniform float angle: hint_range(0.0, 6.28318530718, 0.01) = 0.785398163397;
+uniform float angle: hint_range(0.0, 10, 0.01) = 1.0;
 uniform float progress: hint_range(0.0, 2.0, 0.01) = 1.0;
 
 // --- Functions --- //

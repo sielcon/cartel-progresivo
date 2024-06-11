@@ -4,7 +4,7 @@
 [ext_resource path="res://assets/images/screen2/fdo_titulo_der.png" type="Texture" id=2]
 [ext_resource path="res://assets/images/screen2/fdo_titulo_centro.png" type="Texture" id=3]
 [ext_resource path="res://assets/images/screen2/fdo_odom_chico.png" type="Texture" id=4]
-[ext_resource path="res://assets/images/trama.png" type="Texture" id=5]
+[ext_resource path="res://assets/images/trama_con_margen.png" type="Texture" id=5]
 [ext_resource path="res://assets/fonts/bitmap/screen2/hobo_82 rojo/hobo_82.fnt" type="BitmapFont" id=6]
 [ext_resource path="res://assets/fonts/bitmap/screen2/Source-serif_200/Source Serif_200.fnt" type="BitmapFont" id=7]
 [ext_resource path="res://assets/fonts/vector/clarendon/CLAR67W.TTF" type="DynamicFontData" id=8]
@@ -27,7 +27,6 @@ font_data = ExtResource( 13 )
 [node name="Screen4" type="Control"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-rect_clip_content = true
 
 [node name="Background" type="ColorRect" parent="."]
 anchor_right = 1.0
@@ -45,7 +44,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 texture = ExtResource( 5 )
 expand = true
-stretch_mode = 7
+stretch_mode = 2
 __meta__ = {
 "_edit_use_anchors_": true
 }

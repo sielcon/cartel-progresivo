@@ -1,7 +1,7 @@
 [gd_scene load_steps=12 format=2]
 
 [ext_resource path="res://assets/animations/monedas con cinta/monedas con cinta.tres" type="SpriteFrames" id=1]
-[ext_resource path="res://assets/images/trama.png" type="Texture" id=2]
+[ext_resource path="res://assets/images/trama_con_margen.png" type="Texture" id=2]
 [ext_resource path="res://assets/images/screen1/titulo_der.png" type="Texture" id=3]
 [ext_resource path="res://assets/images/screen1/titulo_izq.png" type="Texture" id=4]
 [ext_resource path="res://assets/images/screen1/info_line.png" type="Texture" id=5]
@@ -40,7 +40,7 @@ stretch_mode = 7
 [node name="Monedas" type="AnimatedSprite" parent="."]
 position = Vector2( 48, -162 )
 frames = ExtResource( 1 )
-frame = 131
+frame = 56
 playing = true
 centered = false
 

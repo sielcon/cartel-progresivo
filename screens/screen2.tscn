@@ -1,7 +1,7 @@
 [gd_scene load_steps=13 format=2]
 
 [ext_resource path="res://assets/animations/monedas con cinta/monedas con cinta.tres" type="SpriteFrames" id=1]
-[ext_resource path="res://assets/images/trama.png" type="Texture" id=2]
+[ext_resource path="res://assets/images/trama_con_margen.png" type="Texture" id=2]
 [ext_resource path="res://assets/images/screen2/fdo_titulo_centro.png" type="Texture" id=3]
 [ext_resource path="res://assets/images/screen2/fdo_titulo_der.png" type="Texture" id=4]
 [ext_resource path="res://assets/images/screen2/fdo_odom_chico.png" type="Texture" id=5]
@@ -46,14 +46,14 @@ __meta__ = {
 [node name="MonedasI" type="AnimatedSprite" parent="."]
 position = Vector2( 16, -72 )
 frames = ExtResource( 1 )
-frame = 224
+frame = 127
 playing = true
 centered = false
 
 [node name="MonedasD" type="AnimatedSprite" parent="."]
 position = Vector2( 1712, -72 )
 frames = ExtResource( 1 )
-frame = 289
+frame = 192
 playing = true
 centered = false
 

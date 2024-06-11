@@ -1,6 +1,6 @@
 [gd_scene load_steps=18 format=2]
 
-[ext_resource path="res://assets/images/trama.png" type="Texture" id=1]
+[ext_resource path="res://assets/images/trama_con_margen.png" type="Texture" id=1]
 [ext_resource path="res://assets/animations/papiro/papiro.tres" type="SpriteFrames" id=2]
 [ext_resource path="res://assets/animations/anim_monedas/anim_monedas.tres" type="SpriteFrames" id=3]
 [ext_resource path="res://assets/images/screen3/fdo_sup.png" type="Texture" id=4]
@@ -404,6 +404,8 @@ __meta__ = {
 [node name="VFX" type="Control" parent="Premio"]
 anchor_right = 1.0
 anchor_bottom = 1.0
+margin_right = 1824.0
+margin_bottom = 300.0
 rect_clip_content = true
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="Premio/VFX"]

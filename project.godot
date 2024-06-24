@@ -24,6 +24,10 @@ config/name="cartel-progresivo"
 run/main_scene="res://src/main.tscn"
 config/icon="res://icon.png"
 
+[audio]
+
+output_latency=30
+
 [autoload]
 
 GDPaho="*res://addons/GDPaho/GDPahoUtils.gd"

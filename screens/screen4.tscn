@@ -621,13 +621,14 @@ custom_fonts/font = ExtResource( 8 )
 text = "@Cholo"
 
 [node name="Rueda" type="Control" parent="."]
-anchor_left = 0.0442708
-anchor_top = 0.958333
-anchor_right = 0.955729
-anchor_bottom = 2.5787
-margin_left = -3.05176e-05
-margin_top = -630.0
-margin_bottom = -629.998
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -875.0
+margin_top = -675.0
+margin_right = 875.0
+margin_bottom = 1075.0
 mouse_filter = 1
 __meta__ = {
 "_edit_group_": true,

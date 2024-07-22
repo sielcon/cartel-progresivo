@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=2]
+[gd_scene load_steps=13 format=2]
 
 [ext_resource path="res://assets/animations/monedas con cinta/monedas con cinta.tres" type="SpriteFrames" id=1]
 [ext_resource path="res://assets/images/trama_con_margen.png" type="Texture" id=2]
@@ -10,6 +10,7 @@
 [ext_resource path="res://assets/images/screen1/titulo_centro.png" type="Texture" id=8]
 [ext_resource path="res://assets/fonts/bitmap/screen1/source-serif_150/source-serif_150.fnt" type="BitmapFont" id=9]
 [ext_resource path="res://assets/fonts/vector/times/timesbd.ttf" type="DynamicFontData" id=10]
+[ext_resource path="res://src/state.gd" type="Script" id=11]
 
 [sub_resource type="DynamicFont" id=1]
 size = 54
@@ -20,6 +21,7 @@ font_data = ExtResource( 10 )
 anchor_right = 1.0
 anchor_bottom = 1.0
 rect_clip_content = true
+script = ExtResource( 11 )
 
 [node name="Background" type="ColorRect" parent="."]
 anchor_right = 1.0
@@ -41,7 +43,7 @@ stretch_mode = 7
 [node name="Monedas" type="AnimatedSprite" parent="."]
 position = Vector2( 48, -162 )
 frames = ExtResource( 1 )
-frame = 56
+frame = 105
 playing = true
 centered = false
 

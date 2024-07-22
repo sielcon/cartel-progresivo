@@ -13,7 +13,7 @@
 [ext_resource path="res://assets/images/screen2/fdo_titulo_der.png" type="Texture" id=11]
 [ext_resource path="res://assets/images/screen2/fdo_odom_chico.png" type="Texture" id=12]
 [ext_resource path="res://shaders/shine.shader" type="Shader" id=13]
-[ext_resource path="res://screens/screen5.gd" type="Script" id=14]
+[ext_resource path="res://screens/screen_default.gd" type="Script" id=14]
 
 [sub_resource type="ShaderMaterial" id=1]
 shader = ExtResource( 13 )
@@ -457,14 +457,14 @@ __meta__ = {
 [node name="MonedasI" type="AnimatedSprite" parent="."]
 position = Vector2( 16, -72 )
 frames = ExtResource( 7 )
-frame = 231
+frame = 131
 playing = true
 centered = false
 
 [node name="MonedasD" type="AnimatedSprite" parent="."]
 position = Vector2( 1712, -72 )
 frames = ExtResource( 7 )
-frame = 296
+frame = 196
 playing = true
 centered = false
 

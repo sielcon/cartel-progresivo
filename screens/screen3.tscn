@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=2]
+[gd_scene load_steps=19 format=2]
 
 [ext_resource path="res://assets/images/trama_con_margen.png" type="Texture" id=1]
 [ext_resource path="res://assets/animations/papiro/papiro.tres" type="SpriteFrames" id=2]
@@ -10,6 +10,7 @@
 [ext_resource path="res://assets/fonts/bitmap/screen3/Source-serif_300b/source-serif_300.fnt" type="BitmapFont" id=8]
 [ext_resource path="res://shaders/shine.shader" type="Shader" id=9]
 [ext_resource path="res://assets/images/star_08.png" type="Texture" id=10]
+[ext_resource path="res://screens/screen_default.gd" type="Script" id=11]
 
 [sub_resource type="ShaderMaterial" id=2]
 shader = ExtResource( 9 )
@@ -311,6 +312,7 @@ tracks/10/keys = {
 anchor_right = 1.0
 anchor_bottom = 1.0
 rect_clip_content = true
+script = ExtResource( 11 )
 
 [node name="Background" type="ColorRect" parent="."]
 anchor_right = 1.0
@@ -404,8 +406,7 @@ __meta__ = {
 [node name="VFX" type="Control" parent="Premio"]
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_right = 1824.0
-margin_bottom = 300.0
+margin_bottom = -0.000244141
 rect_clip_content = true
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="Premio/VFX"]

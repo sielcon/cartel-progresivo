@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=2]
+[gd_scene load_steps=14 format=2]
 
 [ext_resource path="res://assets/animations/monedas con cinta/monedas con cinta.tres" type="SpriteFrames" id=1]
 [ext_resource path="res://assets/images/trama_con_margen.png" type="Texture" id=2]
@@ -11,6 +11,7 @@
 [ext_resource path="res://assets/fonts/bitmap/screen2/hobo_82 verde/hobo_82.fnt" type="BitmapFont" id=9]
 [ext_resource path="res://assets/fonts/bitmap/screen2/hobo_82 purpura/hobo_82.fnt" type="BitmapFont" id=10]
 [ext_resource path="res://assets/fonts/bitmap/screen2/Source-serif_200/Source Serif_200.fnt" type="BitmapFont" id=11]
+[ext_resource path="res://src/state.gd" type="Script" id=12]
 
 [sub_resource type="DynamicFont" id=1]
 size = 38
@@ -22,6 +23,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 rect_pivot_offset = Vector2( -1152, -180 )
 rect_clip_content = true
+script = ExtResource( 12 )
 
 [node name="Background" type="ColorRect" parent="."]
 anchor_right = 1.0
@@ -47,14 +49,14 @@ __meta__ = {
 [node name="MonedasI" type="AnimatedSprite" parent="."]
 position = Vector2( 16, -72 )
 frames = ExtResource( 1 )
-frame = 127
+frame = 241
 playing = true
 centered = false
 
 [node name="MonedasD" type="AnimatedSprite" parent="."]
 position = Vector2( 1712, -72 )
 frames = ExtResource( 1 )
-frame = 192
+frame = 5
 playing = true
 centered = false
 

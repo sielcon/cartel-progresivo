@@ -171,6 +171,18 @@ tracks/10/keys = {
 "update": 0,
 "values": [ 0.0 ]
 }
+tracks/11/type = "value"
+tracks/11/path = NodePath("VFX/CPUParticles2D:emitting")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ false ]
+}
 
 [sub_resource type="Animation" id=8]
 resource_name = "vfx"
@@ -307,6 +319,18 @@ tracks/10/keys = {
 "update": 0,
 "values": [ 0.0, 0.0, 1.48 ]
 }
+tracks/11/type = "value"
+tracks/11/path = NodePath("VFX/CPUParticles2D:emitting")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/keys = {
+"times": PoolRealArray( 0, 4, 8 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 1,
+"values": [ false, true, false ]
+}
 
 [node name="Screen3" type="Control"]
 anchor_right = 1.0
@@ -411,6 +435,7 @@ rect_clip_content = true
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="Premio/VFX"]
 position = Vector2( 912, 0 )
+emitting = false
 amount = 30
 speed_scale = 0.5
 randomness = 1.0

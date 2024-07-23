@@ -11,7 +11,8 @@ export (bool) var transition_out setget _transition_out
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	pass # Replace with function body.
+	if get_tree().current_scene.name != "Main":
+		_transition_in(true)
 
 
 func _transition_in(_v):

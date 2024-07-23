@@ -1,7 +1,7 @@
-[gd_scene load_steps=13 format=2]
+[gd_scene load_steps=34 format=2]
 
 [ext_resource path="res://assets/animations/monedas con cinta/monedas con cinta.tres" type="SpriteFrames" id=1]
-[ext_resource path="res://assets/images/trama_con_margen.png" type="Texture" id=2]
+[ext_resource path="res://assets/animations/chinito/chinito.tres" type="SpriteFrames" id=2]
 [ext_resource path="res://assets/images/screen1/titulo_der.png" type="Texture" id=3]
 [ext_resource path="res://assets/images/screen1/titulo_izq.png" type="Texture" id=4]
 [ext_resource path="res://assets/images/screen1/info_line.png" type="Texture" id=5]
@@ -10,16 +10,424 @@
 [ext_resource path="res://assets/images/screen1/titulo_centro.png" type="Texture" id=8]
 [ext_resource path="res://assets/fonts/bitmap/screen1/source-serif_150/source-serif_150.fnt" type="BitmapFont" id=9]
 [ext_resource path="res://assets/fonts/vector/times/timesbd.ttf" type="DynamicFontData" id=10]
-[ext_resource path="res://src/state.gd" type="Script" id=11]
+[ext_resource path="res://screens/screen_default.gd" type="Script" id=11]
+[ext_resource path="res://shaders/shine.shader" type="Shader" id=12]
+[ext_resource path="res://assets/images/trama.png" type="Texture" id=13]
+[ext_resource path="res://assets/animations/diamantes/diamantes.png" type="Texture" id=14]
+[ext_resource path="res://assets/images/star_08.png" type="Texture" id=15]
+[ext_resource path="res://assets/animations/sprite moneda china/sprite moneda china.png" type="Texture" id=16]
+
+[sub_resource type="ShaderMaterial" id=2]
+shader = ExtResource( 12 )
+shader_param/shine_power = 10.0
+shader_param/line_width = 0.1
+shader_param/angle = 1.93
+shader_param/progress = 0.0
+
+[sub_resource type="CanvasItemMaterial" id=15]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 19
+particles_anim_loop = true
+
+[sub_resource type="Curve" id=16]
+_data = [ Vector2( 0, 0 ), 0.0, 12.0833, 0, 1, Vector2( 0.0827586, 1 ), 12.0833, 0.0, 1, 0 ]
+
+[sub_resource type="Gradient" id=17]
+offsets = PoolRealArray( 0, 0.9, 1 )
+colors = PoolColorArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0 )
+
+[sub_resource type="Curve" id=5]
+max_value = 90.0
+_data = [ Vector2( 0, 1 ), 0.0, 0.0, 0, 0, Vector2( 1, 90 ), 0.0, 0.0, 0, 0 ]
+
+[sub_resource type="Curve" id=6]
+_data = [ Vector2( 0, 1 ), 0.0, -0.0223422, 0, 0, Vector2( 1, 0 ), -3.2013, 0.0, 0, 0 ]
+
+[sub_resource type="Gradient" id=7]
+offsets = PoolRealArray( 0, 0.2, 0.8, 1 )
+colors = PoolColorArray( 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0 )
+
+[sub_resource type="Curve" id=8]
+max_value = 90.0
+_data = [ Vector2( 0, 1 ), 0.0, 0.0, 0, 0, Vector2( 1, 90 ), 0.0, 0.0, 0, 0 ]
+
+[sub_resource type="Curve" id=9]
+_data = [ Vector2( 0, 1 ), 0.0, -0.0223422, 0, 0, Vector2( 1, 0 ), -3.2013, 0.0, 0, 0 ]
+
+[sub_resource type="Gradient" id=10]
+offsets = PoolRealArray( 0, 0.2, 0.8, 1 )
+colors = PoolColorArray( 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0 )
+
+[sub_resource type="CanvasItemMaterial" id=11]
+particles_animation = true
+particles_anim_h_frames = 10
+particles_anim_v_frames = 10
+particles_anim_loop = true
+
+[sub_resource type="Curve" id=12]
+max_value = 180.0
+_data = [ Vector2( 0, 0 ), 0.0, 180.0, 0, 1, Vector2( 1, 180 ), 180.0, 0.0, 1, 0 ]
+
+[sub_resource type="Curve" id=13]
+_data = [ Vector2( 0, 0 ), 0.0, 0.487562, 0, 1, Vector2( 1, 0.487562 ), 0.487562, 0.0, 1, 0 ]
+
+[sub_resource type="Gradient" id=14]
+offsets = PoolRealArray( 0, 0.9, 1 )
+colors = PoolColorArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0 )
 
 [sub_resource type="DynamicFont" id=1]
 size = 54
 use_filter = true
 font_data = ExtResource( 10 )
 
+[sub_resource type="Animation" id=3]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Chinito:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 0 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("DiamondsFX:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ false ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("DiamondsFX:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 800, 450 ) ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Shine2:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ false ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Shine2:scale_amount")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 0.1 ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("Shine1/CPUParticles2D:emitting")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ false ]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("Shine1/CPUParticles2D:emission_rect_extents")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 50, 100 ) ]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath("Shine1/CPUParticles2D:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 448, 675 ) ]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath("Shine1/CPUParticles2D:amount")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 20 ]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath("Shine1:rect_size")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 240, 297 ) ]
+}
+tracks/10/type = "value"
+tracks/10/path = NodePath("Shine1:rect_position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 320, 621 ) ]
+}
+tracks/11/type = "value"
+tracks/11/path = NodePath("Shine1:modulate")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 1 ) ]
+}
+tracks/12/type = "value"
+tracks/12/path = NodePath("Shine2:modulate")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 0 ) ]
+}
+tracks/13/type = "value"
+tracks/13/path = NodePath("Background/VFX:material:shader_param/progress")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 0.0 ]
+}
+tracks/14/type = "value"
+tracks/14/path = NodePath("CoinsFX:emitting")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ false ]
+}
+
+[sub_resource type="Animation" id=4]
+resource_name = "vfx"
+length = 8.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Chinito:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 7 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ 0, 249 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("DiamondsFX:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 1, 2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 1,
+"values": [ false, true, false ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("DiamondsFX:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 1, 1.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 800, 450 ), Vector2( 896, 414 ) ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Shine2:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0, 2, 5 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 1,
+"values": [ false, true, false ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Shine2:scale_amount")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 3.5, 5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ 0.1, 0.0 ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("Shine1/CPUParticles2D:emitting")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0, 0.1, 3 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 1,
+"values": [ false, true, false ]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("Shine1:rect_size")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/keys = {
+"times": PoolRealArray( 0.1, 2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 192, 117 ), Vector2( 832, 441 ) ]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath("Shine1:rect_position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/keys = {
+"times": PoolRealArray( 0.1, 2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 320, 621 ), Vector2( 320, 306 ) ]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath("Shine1/CPUParticles2D:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/keys = {
+"times": PoolRealArray( 0.1, 2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 432, -117 ), Vector2( 432, 198 ) ]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath("Shine1:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/keys = {
+"times": PoolRealArray( 0, 2, 3 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 1 ), Color( 1, 1, 1, 1 ), Color( 1, 1, 1, 0 ) ]
+}
+tracks/10/type = "value"
+tracks/10/path = NodePath("Shine2:modulate")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/keys = {
+"times": PoolRealArray( 2, 3 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 0 ), Color( 1, 1, 1, 1 ) ]
+}
+tracks/11/type = "value"
+tracks/11/path = NodePath("Background/VFX:material:shader_param/progress")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/keys = {
+"times": PoolRealArray( 0, 4.5, 6.5 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ 0.0, 0.0, 1.32 ]
+}
+tracks/12/type = "value"
+tracks/12/path = NodePath("CoinsFX:emitting")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/keys = {
+"times": PoolRealArray( 0, 5, 8 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 1,
+"values": [ false, true, false ]
+}
+
 [node name="Screen1" type="Control"]
 anchor_right = 1.0
 anchor_bottom = 1.0
+rect_pivot_offset = Vector2( -368, 144 )
 rect_clip_content = true
 script = ExtResource( 11 )
 
@@ -32,20 +440,59 @@ __meta__ = {
 }
 
 [node name="Trama" type="TextureRect" parent="Background"]
-modulate = Color( 4, 4, 4, 1 )
+anchor_top = -0.25
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_left = 48.0
-texture = ExtResource( 2 )
+margin_top = 270.0
+margin_bottom = 270.0
+texture = ExtResource( 13 )
 expand = true
-stretch_mode = 7
+stretch_mode = 2
+__meta__ = {
+"_editor_description_": ""
+}
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="Background"]
+position = Vector2( 960, 540 )
+scale = Vector2( 9.6, 5.4 )
+copy_mode = 2
+
+[node name="VFX" type="ColorRect" parent="Background"]
+material = SubResource( 2 )
+anchor_right = 1.0
+anchor_bottom = 1.0
 
 [node name="Monedas" type="AnimatedSprite" parent="."]
 position = Vector2( 48, -162 )
 frames = ExtResource( 1 )
-frame = 105
+frame = 18
 playing = true
 centered = false
+
+[node name="CoinsFX" type="CPUParticles2D" parent="."]
+material = SubResource( 15 )
+position = Vector2( 1424, 180 )
+emitting = false
+amount = 50
+lifetime = 3.0
+draw_order = 1
+texture = ExtResource( 16 )
+emission_shape = 2
+emission_rect_extents = Vector2( 350, 1 )
+direction = Vector2( 0, 1 )
+spread = 20.0
+gravity = Vector2( 0, -300 )
+initial_velocity = 700.0
+linear_accel = 100.0
+linear_accel_random = 1.0
+scale_amount = 0.5
+scale_amount_random = 0.5
+scale_amount_curve = SubResource( 16 )
+color_ramp = SubResource( 17 )
+anim_speed = 0.9
+anim_speed_random = 0.5
+anim_offset = 1.0
+anim_offset_random = 1.0
 
 [node name="Titulo" type="Control" parent="."]
 anchor_left = 0.45
@@ -92,11 +539,102 @@ __meta__ = {
 "_edit_use_anchors_": true
 }
 
+[node name="Chinito" type="AnimatedSprite" parent="."]
+position = Vector2( 448, 549 )
+frames = ExtResource( 2 )
+
+[node name="Shine1" type="Control" parent="."]
+anchor_top = -0.00833333
+anchor_bottom = -0.00833333
+margin_left = 320.0
+margin_top = 621.0
+margin_right = 560.0
+margin_bottom = 918.0
+rect_clip_content = true
+__meta__ = {
+"_edit_use_anchors_": true
+}
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Shine1"]
+position = Vector2( 448, 675 )
+emitting = false
+amount = 20
+speed_scale = 0.5
+randomness = 1.0
+texture = ExtResource( 15 )
+emission_shape = 2
+emission_rect_extents = Vector2( 50, 100 )
+direction = Vector2( 100, 100 )
+spread = 180.0
+gravity = Vector2( 0, 0 )
+initial_velocity = 30.0
+initial_velocity_random = 1.0
+angle_random = 1.0
+angle_curve = SubResource( 5 )
+scale_amount = 0.1
+scale_amount_random = 0.2
+scale_amount_curve = SubResource( 6 )
+color_ramp = SubResource( 7 )
+
+[node name="Shine2" type="CPUParticles2D" parent="."]
+modulate = Color( 1, 1, 1, 0 )
+position = Vector2( 1376, 504 )
+emitting = false
+amount = 30
+speed_scale = 0.5
+randomness = 1.0
+texture = ExtResource( 15 )
+emission_shape = 2
+emission_rect_extents = Vector2( 500, 220 )
+direction = Vector2( 100, 100 )
+spread = 180.0
+gravity = Vector2( 0, 0 )
+initial_velocity = 30.0
+initial_velocity_random = 1.0
+angle_random = 1.0
+angle_curve = SubResource( 8 )
+scale_amount = 0.1
+scale_amount_random = 0.2
+scale_amount_curve = SubResource( 9 )
+color_ramp = SubResource( 10 )
+
+[node name="DiamondsFX" type="CPUParticles2D" parent="."]
+material = SubResource( 11 )
+position = Vector2( 800, 450 )
+emitting = false
+amount = 80
+lifetime = 5.0
+explosiveness = 0.8
+randomness = 0.8
+lifetime_randomness = 0.8
+draw_order = 1
+texture = ExtResource( 14 )
+direction = Vector2( 1, -1 )
+spread = 12.0
+gravity = Vector2( 100, 300 )
+initial_velocity = 500.0
+initial_velocity_random = 0.9
+linear_accel = 50.0
+linear_accel_random = 0.9
+angle = 90.0
+angle_random = 1.0
+angle_curve = SubResource( 12 )
+scale_amount_random = 0.8
+scale_amount_curve = SubResource( 13 )
+color_ramp = SubResource( 14 )
+anim_speed = 1.0
+anim_speed_random = 0.8
+anim_offset = 1.0
+anim_offset_random = 1.0
+
 [node name="Premio" type="NinePatchRect" parent="."]
-anchor_left = 0.291667
-anchor_top = 0.6
-anchor_right = 0.991667
-anchor_bottom = 0.858333
+anchor_left = 0.358333
+anchor_top = 0.658333
+anchor_right = 0.988333
+anchor_bottom = 0.890833
+margin_right = 134.4
+margin_bottom = 27.9
+rect_scale = Vector2( 0.9, 0.9 )
 texture = ExtResource( 7 )
 patch_margin_left = 110
 patch_margin_top = 60
@@ -121,7 +659,7 @@ __meta__ = {
 }
 
 [node name="Infoline" type="NinePatchRect" parent="."]
-anchor_left = 0.283333
+anchor_left = 0.108333
 anchor_top = 0.933333
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -147,3 +685,7 @@ valign = 1
 __meta__ = {
 "_edit_use_anchors_": true
 }
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+anims/RESET = SubResource( 3 )
+anims/vfx = SubResource( 4 )

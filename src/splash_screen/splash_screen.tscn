@@ -1,5 +1,6 @@
-[gd_scene load_steps=2 format=2]
+[gd_scene load_steps=3 format=2]
 
+[ext_resource path="res://videos/inicio.ogv" type="VideoStream" id=1]
 [ext_resource path="res://src/splash_screen/splash_screen.gd" type="Script" id=3]
 
 [node name="SplashScreen" type="Control"]
@@ -7,7 +8,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource( 3 )
 skip_splash = true
-main_scene = "res://src/main.tscn"
+main_scene = "res://main.tscn"
 
 [node name="ColorRect" type="ColorRect" parent="."]
 anchor_right = 1.0
@@ -20,11 +21,10 @@ anchor_bottom = 1.0
 stretch_mode = 4
 
 [node name="VideoPlayer" type="VideoPlayer" parent="."]
-anchor_left = -0.0037037
-anchor_top = 0.25814
-anchor_right = 1.0037
-anchor_bottom = 0.74186
-margin_top = 6.10352e-05
+anchor_right = 1.0074
+anchor_bottom = 1.00741
+margin_right = -0.00012207
+stream = ExtResource( 1 )
 expand = false
 __meta__ = {
 "_edit_use_anchors_": true

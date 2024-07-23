@@ -22,7 +22,8 @@ _global_script_class_icons={
 
 config/name="cartel-progresivo"
 run/main_scene="res://src/splash_screen/splash_screen.tscn"
-config/icon="res://icon.png"
+boot_splash/image="res://assets/images/pcs logo1.png"
+config/icon="res://assets/images/logo_small.png"
 
 [audio]
 
@@ -44,7 +45,7 @@ window/stretch/aspect="keep"
 
 [editor_plugins]
 
-enabled=PoolStringArray( "res://addons/GDPaho/plugin.cfg" )
+enabled=PoolStringArray( "res://addons/GDPaho/plugin.cfg", "res://addons/SpritesheetGenerator/plugin.cfg" )
 
 [gui]
 

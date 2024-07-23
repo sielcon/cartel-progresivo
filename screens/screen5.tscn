@@ -457,14 +457,14 @@ __meta__ = {
 [node name="MonedasI" type="AnimatedSprite" parent="."]
 position = Vector2( 16, -72 )
 frames = ExtResource( 7 )
-frame = 131
+frame = 62
 playing = true
 centered = false
 
 [node name="MonedasD" type="AnimatedSprite" parent="."]
 position = Vector2( 1712, -72 )
 frames = ExtResource( 7 )
-frame = 196
+frame = 127
 playing = true
 centered = false
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=2]
+[gd_scene load_steps=31 format=2]
 
 [ext_resource path="res://assets/images/screen2/fdo_titulo_Izq.png" type="Texture" id=1]
 [ext_resource path="res://assets/images/screen2/fdo_titulo_der.png" type="Texture" id=2]
@@ -13,12 +13,12 @@
 [ext_resource path="res://assets/images/screen4/rueda_gajos.png" type="Texture" id=11]
 [ext_resource path="res://assets/images/screen4/rueda_fdo.png" type="Texture" id=12]
 [ext_resource path="res://assets/fonts/vector/clarendon/clarendon_extended_bold.ttf" type="DynamicFontData" id=13]
-[ext_resource path="res://assets/animations/buena suerte/buena_suerte.tres" type="SpriteFrames" id=14]
+[ext_resource path="res://src/animated_sprite_lazy_loader.gd" type="Script" id=14]
 [ext_resource path="res://shaders/shine.shader" type="Shader" id=15]
-[ext_resource path="res://assets/animations/felicitaciones/felicitaciones.tres" type="SpriteFrames" id=16]
+[ext_resource path="res://assets/animations/green_papiro/green_papiro.tres" type="SpriteFrames" id=16]
 [ext_resource path="res://assets/animations/moneda sprite/sprite_sheet.png" type="Texture" id=17]
 [ext_resource path="res://assets/fonts/bitmap/screen4/font ganador grande/hobo_big.fnt" type="BitmapFont" id=18]
-[ext_resource path="res://assets/animations/almohadilla ganador/almohadilla_ganador.tres" type="SpriteFrames" id=19]
+[ext_resource path="res://assets/animations/red_papiro/red_papiro.tres" type="SpriteFrames" id=19]
 [ext_resource path="res://screens/screen_default.gd" type="Script" id=20]
 
 [sub_resource type="ShaderMaterial" id=3]
@@ -27,6 +27,30 @@ shader_param/shine_power = 2.5
 shader_param/line_width = 0.1
 shader_param/angle = 1.93
 shader_param/progress = 0.0
+
+[sub_resource type="SpriteFrames" id=7]
+animations = [ {
+"frames": [  ],
+"loop": true,
+"name": "default",
+"speed": 5.0
+} ]
+
+[sub_resource type="SpriteFrames" id=8]
+animations = [ {
+"frames": [  ],
+"loop": true,
+"name": "default",
+"speed": 5.0
+} ]
+
+[sub_resource type="SpriteFrames" id=9]
+animations = [ {
+"frames": [  ],
+"loop": true,
+"name": "default",
+"speed": 5.0
+} ]
 
 [sub_resource type="DynamicFont" id=2]
 size = 42
@@ -39,6 +63,22 @@ particles_animation = true
 particles_anim_h_frames = 2
 particles_anim_v_frames = 19
 particles_anim_loop = true
+
+[sub_resource type="SpriteFrames" id=10]
+animations = [ {
+"frames": [  ],
+"loop": true,
+"name": "default",
+"speed": 5.0
+} ]
+
+[sub_resource type="SpriteFrames" id=11]
+animations = [ {
+"frames": [  ],
+"loop": true,
+"name": "default",
+"speed": 5.0
+} ]
 
 [sub_resource type="Animation" id=5]
 length = 0.001
@@ -217,6 +257,126 @@ tracks/14/loop_wrap = true
 tracks/14/imported = false
 tracks/14/enabled = true
 tracks/14/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 0 ) ]
+}
+tracks/15/type = "value"
+tracks/15/path = NodePath("RedPapiro:modulate")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 0 ) ]
+}
+tracks/16/type = "value"
+tracks/16/path = NodePath("RedPapiro:frame")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 0 ]
+}
+tracks/17/type = "value"
+tracks/17/path = NodePath("GreenPapiro:modulate")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 0 ) ]
+}
+tracks/18/type = "value"
+tracks/18/path = NodePath("GreenPapiro:frame")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 0 ]
+}
+tracks/19/type = "value"
+tracks/19/path = NodePath("Ganador:scale")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 1, 1 ) ]
+}
+tracks/20/type = "value"
+tracks/20/path = NodePath("Ganador:position")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 944, 540 ) ]
+}
+tracks/21/type = "value"
+tracks/21/path = NodePath("RedDancing:frame")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 0 ]
+}
+tracks/22/type = "value"
+tracks/22/path = NodePath("GreenDancing:frame")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 0 ]
+}
+tracks/23/type = "value"
+tracks/23/path = NodePath("GreenDancing:modulate")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 0 ) ]
+}
+tracks/24/type = "value"
+tracks/24/path = NodePath("RedDancing:modulate")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/keys = {
 "times": PoolRealArray( 0 ),
 "transitions": PoolRealArray( 1 ),
 "update": 0,
@@ -406,12 +566,136 @@ tracks/14/keys = {
 "update": 0,
 "values": [ Color( 1, 1, 1, 0 ), Color( 1, 1, 1, 1 ) ]
 }
+tracks/15/type = "value"
+tracks/15/path = NodePath("RedPapiro:modulate")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/keys = {
+"times": PoolRealArray( 2, 2.2, 8.8, 9 ),
+"transitions": PoolRealArray( 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 0 ), Color( 1, 1, 1, 1 ), Color( 1, 1, 1, 1 ), Color( 1, 1, 1, 0 ) ]
+}
+tracks/16/type = "value"
+tracks/16/path = NodePath("RedPapiro:frame")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/keys = {
+"times": PoolRealArray( 2.2, 8.8 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ 0, 225 ]
+}
+tracks/17/type = "value"
+tracks/17/path = NodePath("GreenPapiro:modulate")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/keys = {
+"times": PoolRealArray( 2.2, 2.4, 8.8, 9 ),
+"transitions": PoolRealArray( 1, 1, 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 0 ), Color( 1, 1, 1, 1 ), Color( 1, 1, 1, 1 ), Color( 1, 1, 1, 0 ) ]
+}
+tracks/18/type = "value"
+tracks/18/path = NodePath("GreenPapiro:frame")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/keys = {
+"times": PoolRealArray( 2.4, 8.8 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ 0, 225 ]
+}
+tracks/19/type = "value"
+tracks/19/path = NodePath("Ganador:scale")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/keys = {
+"times": PoolRealArray( 0, 13, 14 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1, 1 ), Vector2( 1, 1 ), Vector2( 0.7, 0.7 ) ]
+}
+tracks/20/type = "value"
+tracks/20/path = NodePath("Ganador:position")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/keys = {
+"times": PoolRealArray( 0, 13, 14 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 944, 540 ), Vector2( 944, 540 ), Vector2( 944, 396 ) ]
+}
+tracks/21/type = "value"
+tracks/21/path = NodePath("RedDancing:frame")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/keys = {
+"times": PoolRealArray( 13.5, 18, 20 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ 0, 249, 149 ]
+}
+tracks/22/type = "value"
+tracks/22/path = NodePath("GreenDancing:frame")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/keys = {
+"times": PoolRealArray( 13.5, 18, 20 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ 0, 249, 149 ]
+}
+tracks/23/type = "value"
+tracks/23/path = NodePath("GreenDancing:modulate")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/keys = {
+"times": PoolRealArray( 13.3, 13.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 0 ), Color( 1, 1, 1, 1 ) ]
+}
+tracks/24/type = "value"
+tracks/24/path = NodePath("RedDancing:modulate")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/keys = {
+"times": PoolRealArray( 13.3, 13.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 0 ), Color( 1, 1, 1, 1 ) ]
+}
 
 [node name="Screen4" type="Control"]
 anchor_right = 1.0
 anchor_bottom = 1.0
 rect_clip_content = true
 script = ExtResource( 20 )
+__meta__ = {
+"_edit_horizontal_guides_": [ 459.0, 513.0 ],
+"_edit_vertical_guides_": [ 256.0, 1664.0 ]
+}
 
 [node name="Background" type="ColorRect" parent="."]
 anchor_right = 1.0
@@ -426,7 +710,8 @@ anchor_top = -0.25
 anchor_right = 1.0
 anchor_bottom = 1.0
 margin_top = 270.0
-margin_bottom = 270.0
+margin_right = 1920.0
+margin_bottom = 1620.0
 texture = ExtResource( 5 )
 expand = true
 stretch_mode = 2
@@ -539,89 +824,140 @@ __meta__ = {
 
 [node name="Ganador" type="AnimatedSprite" parent="."]
 modulate = Color( 1, 1, 1, 0 )
-frames = ExtResource( 19 )
-centered = false
+position = Vector2( 944, 540 )
+frames = SubResource( 7 )
+script = ExtResource( 14 )
+sprite_sheet = "res://assets/animations/almohadilla ganador/almohadilla_ganador.tres"
 
 [node name="Label" type="Label" parent="Ganador"]
 modulate = Color( 1, 1, 1, 0 )
-anchor_left = 0.125
-anchor_top = 0.341667
-anchor_right = 0.891667
-anchor_bottom = 0.591667
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -1696.0
+margin_top = -675.0
+margin_right = -224.0
+margin_bottom = -405.0
 custom_fonts/font = ExtResource( 18 )
 text = "GANADOR @CHOLO"
 align = 1
 valign = 1
 clip_text = true
-__meta__ = {
-"_edit_use_anchors_": true
-}
 
 [node name="Jugadores" type="HBoxContainer" parent="."]
+anchor_left = 0.25
 anchor_top = 0.316667
-anchor_right = 1.0
+anchor_right = 0.75
 anchor_bottom = 0.4
-custom_constants/separation = 60
 alignment = 1
 __meta__ = {
 "_edit_use_anchors_": true
 }
 
 [node name="Label" type="Label" parent="Jugadores"]
-margin_left = 104.0
 margin_top = 6.0
-margin_right = 297.0
+margin_right = 237.0
 margin_bottom = 82.0
+size_flags_horizontal = 3
 custom_fonts/font = ExtResource( 8 )
 text = "@Cholo"
+align = 1
+valign = 1
 
 [node name="Label2" type="Label" parent="Jugadores"]
-margin_left = 357.0
+margin_left = 241.0
 margin_top = 6.0
-margin_right = 550.0
+margin_right = 478.0
 margin_bottom = 82.0
+size_flags_horizontal = 3
 custom_fonts/font = ExtResource( 8 )
 text = "@Cholo"
+align = 1
+valign = 1
 
 [node name="Label3" type="Label" parent="Jugadores"]
-margin_left = 610.0
+margin_left = 482.0
 margin_top = 6.0
-margin_right = 803.0
+margin_right = 719.0
 margin_bottom = 82.0
+size_flags_horizontal = 3
 custom_fonts/font = ExtResource( 8 )
 text = "@Cholo"
+align = 1
+valign = 1
 
 [node name="Label4" type="Label" parent="Jugadores"]
-margin_left = 863.0
+margin_left = 723.0
 margin_top = 6.0
-margin_right = 1056.0
+margin_right = 960.0
 margin_bottom = 82.0
+size_flags_horizontal = 3
 custom_fonts/font = ExtResource( 8 )
 text = "@Cholo"
+align = 1
+valign = 1
 
 [node name="Label5" type="Label" parent="Jugadores"]
-margin_left = 1116.0
-margin_top = 6.0
-margin_right = 1309.0
-margin_bottom = 82.0
-custom_fonts/font = ExtResource( 8 )
-text = "@Cholo"
-
-[node name="Label6" type="Label" parent="Jugadores"]
+visible = false
 margin_left = 1369.0
 margin_top = 6.0
 margin_right = 1562.0
 margin_bottom = 82.0
+size_flags_horizontal = 3
 custom_fonts/font = ExtResource( 8 )
 text = "@Cholo"
+align = 1
+valign = 1
+
+[node name="Label6" type="Label" parent="Jugadores"]
+visible = false
+margin_left = 1496.0
+margin_top = 6.0
+margin_right = 1689.0
+margin_bottom = 82.0
+size_flags_horizontal = 3
+custom_fonts/font = ExtResource( 8 )
+text = "@Cholo"
+align = 1
+valign = 1
 
 [node name="Label7" type="Label" parent="Jugadores"]
+visible = false
 margin_left = 1622.0
 margin_top = 6.0
 margin_right = 1815.0
 margin_bottom = 82.0
+size_flags_horizontal = 3
 custom_fonts/font = ExtResource( 8 )
 text = "@Cholo"
+align = 1
+valign = 1
+
+[node name="RedPapiro" type="AnimatedSprite" parent="."]
+modulate = Color( 1, 1, 1, 0 )
+position = Vector2( 16, 0 )
+frames = ExtResource( 19 )
+centered = false
+
+[node name="GreenPapiro" type="AnimatedSprite" parent="."]
+modulate = Color( 1, 1, 1, 0 )
+position = Vector2( 1440, 540 )
+frames = ExtResource( 16 )
+
+[node name="RedDancing" type="AnimatedSprite" parent="."]
+modulate = Color( 1, 1, 1, 0 )
+position = Vector2( 320, 756 )
+frames = SubResource( 8 )
+script = ExtResource( 14 )
+sprite_sheet = "res://assets/animations/red_dancing/red_dancing.tres"
+
+[node name="GreenDancing" type="AnimatedSprite" parent="."]
+modulate = Color( 1, 1, 1, 0 )
+position = Vector2( 1584, 756 )
+frames = SubResource( 9 )
+script = ExtResource( 14 )
+sprite_sheet = "res://assets/animations/green_dancing/green_dancing.tres"
 
 [node name="Rueda" type="Control" parent="."]
 anchor_left = 0.5
@@ -1190,12 +1526,16 @@ anim_offset_random = 1.0
 [node name="BuenaSuerte" type="AnimatedSprite" parent="."]
 modulate = Color( 1, 1, 1, 0 )
 position = Vector2( 960, 855 )
-frames = ExtResource( 14 )
+frames = SubResource( 10 )
+script = ExtResource( 14 )
+sprite_sheet = "res://assets/animations/buena suerte/buena_suerte.tres"
 
 [node name="Felicitaciones" type="AnimatedSprite" parent="."]
 modulate = Color( 1, 1, 1, 0 )
 position = Vector2( 960, 855 )
-frames = ExtResource( 16 )
+frames = SubResource( 11 )
+script = ExtResource( 14 )
+sprite_sheet = "res://assets/animations/felicitaciones/felicitaciones.tres"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 anims/RESET = SubResource( 5 )

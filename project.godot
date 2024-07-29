@@ -25,10 +25,6 @@ run/main_scene="res://src/splash_screen/splash_screen.tscn"
 boot_splash/image="res://assets/images/pcs logo1.png"
 config/icon="res://assets/images/logo_small.png"
 
-[audio]
-
-output_latency=30
-
 [autoload]
 
 GDPaho="*res://addons/GDPaho/GDPahoUtils.gd"
@@ -47,6 +43,10 @@ window/stretch/aspect="keep"
 
 enabled=PoolStringArray( "res://addons/GDPaho/plugin.cfg", "res://addons/SpritesheetGenerator/plugin.cfg" )
 
+[filesystem]
+
+import/fbx/use_fbx=false
+
 [gui]
 
 common/drop_mouse_on_gui_input_disabled=true
@@ -57,4 +57,10 @@ common/enable_pause_aware_picking=true
 
 [rendering]
 
+threads/thread_model=2
+gles3/shaders/shader_compilation_mode=1
+gles3/shaders/max_simultaneous_compiles=8
+quality/subsurface_scattering/quality=0
+quality/filters/use_fxaa=true
+quality/depth/hdr=false
 environment/default_environment="res://default_env.tres"

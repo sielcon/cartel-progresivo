@@ -1,11 +1,9 @@
-[gd_scene load_steps=20 format=2]
+[gd_scene load_steps=21 format=2]
 
 [ext_resource path="res://videos/video gong.ogv" type="VideoStream" id=1]
 [ext_resource path="res://assets/fonts/bitmap/screen5/font barra/hobo_79.fnt" type="BitmapFont" id=2]
 [ext_resource path="res://assets/fonts/bitmap/screen2/Source-serif_200/Source Serif_200.fnt" type="BitmapFont" id=3]
 [ext_resource path="res://assets/fonts/bitmap/screen2/hobo_82 rojo/hobo_82.fnt" type="BitmapFont" id=4]
-[ext_resource path="res://assets/animations/sprite reloj new/sprite_reloj.tres" type="SpriteFrames" id=5]
-[ext_resource path="res://assets/animations/sprite barra/barra.tres" type="SpriteFrames" id=6]
 [ext_resource path="res://assets/animations/monedas con cinta/monedas con cinta.tres" type="SpriteFrames" id=7]
 [ext_resource path="res://assets/images/screen2/fdo_titulo_Izq.png" type="Texture" id=8]
 [ext_resource path="res://assets/images/screen2/fdo_titulo_centro.png" type="Texture" id=9]
@@ -14,6 +12,7 @@
 [ext_resource path="res://assets/images/screen2/fdo_odom_chico.png" type="Texture" id=12]
 [ext_resource path="res://shaders/shine.shader" type="Shader" id=13]
 [ext_resource path="res://screens/screen_default.gd" type="Script" id=14]
+[ext_resource path="res://src/animated_sprite_lazy_loader.gd" type="Script" id=15]
 
 [sub_resource type="ShaderMaterial" id=1]
 shader = ExtResource( 13 )
@@ -29,12 +28,28 @@ shader_param/line_width = 0.25
 shader_param/angle = 1.93
 shader_param/progress = 0.0
 
+[sub_resource type="SpriteFrames" id=6]
+animations = [ {
+"frames": [  ],
+"loop": true,
+"name": "default",
+"speed": 5.0
+} ]
+
 [sub_resource type="ShaderMaterial" id=5]
 shader = ExtResource( 13 )
 shader_param/shine_power = 2.5
 shader_param/line_width = 0.05
 shader_param/angle = 1.93
 shader_param/progress = 0.0
+
+[sub_resource type="SpriteFrames" id=9]
+animations = [ {
+"frames": [  ],
+"loop": true,
+"name": "default",
+"speed": 5.0
+} ]
 
 [sub_resource type="Animation" id=2]
 length = 0.001
@@ -419,18 +434,19 @@ __meta__ = {
 }
 
 [node name="Barra" type="AnimatedSprite" parent="."]
-frames = ExtResource( 6 )
-frame = 47
+frames = SubResource( 6 )
 centered = false
+script = ExtResource( 15 )
 __meta__ = {
 "_edit_group_": true
 }
+sprite_sheet = "res://assets/animations/sprite barra/barra.tres"
 
 [node name="Label" type="Label" parent="Barra"]
-anchor_left = 0.108333
-anchor_top = 0.366667
-anchor_right = 0.891667
-anchor_bottom = 0.508333
+margin_left = 207.999
+margin_top = 396.0
+margin_right = 1712.0
+margin_bottom = 549.0
 custom_fonts/font = ExtResource( 2 )
 text = "PROXIMO SORTEO en 20 minutos"
 align = 1
@@ -457,20 +473,20 @@ __meta__ = {
 [node name="MonedasI" type="AnimatedSprite" parent="."]
 position = Vector2( 16, -72 )
 frames = ExtResource( 7 )
-frame = 62
 playing = true
 centered = false
 
 [node name="MonedasD" type="AnimatedSprite" parent="."]
 position = Vector2( 1712, -72 )
 frames = ExtResource( 7 )
-frame = 127
 playing = true
 centered = false
 
 [node name="Reloj" type="AnimatedSprite" parent="."]
-frames = ExtResource( 5 )
+frames = SubResource( 9 )
 centered = false
+script = ExtResource( 15 )
+sprite_sheet = "res://assets/animations/sprite reloj new/sprite_reloj.tres"
 
 [node name="VideoPlayer" type="VideoPlayer" parent="."]
 modulate = Color( 1, 1, 1, 0 )

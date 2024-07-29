@@ -50,6 +50,7 @@ func load_next_scene():
 
 
 func scene_load(path):
+	$LoadingSpinner.raise()
 	var ril = ResourceLoader.load_interactive(path)
 	while true:
 		var err = ril.poll()

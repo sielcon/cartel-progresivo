@@ -14,6 +14,7 @@ signal error_received(message, reason_code)
 
 export var client_id: String = "MQTTClient"
 export var clean_session: bool = true
+var broker_protocol: String
 var broker_address: String
 var broker_port: int
 export var broker_keep_alive: int = 60
@@ -37,7 +38,8 @@ func initialize() -> void:
 	_mqtt_client.connect("unsubscribed", self, "_on_MQTTClient_unsubscribed")
 	_mqtt_client.connect("log", self, "_on_MQTTClient_log")
 	_mqtt_client.connect("error", self, "_on_MQTTClient_error")
-	var rc_initialise: int = _mqtt_client.initialise(client_id, broker_address, broker_port)
+	var full_address = broker_protocol + "://" + broker_address + ":" + String(broker_port)
+	var rc_initialise: int = _mqtt_client.initialise_full_address(client_id, full_address)
 	var rc = rc_initialise
 	if not rc_initialise:
 		if username != "" and password != "":
@@ -51,14 +53,13 @@ func initialize() -> void:
 	else:
 		printerr("[" + client_id + "] error during initialise, " + _mqtt_client.reason_code_string(rc_initialise))
 
-	if OS.get_name() == "Windows":
-		if rc == 0:
-			var loop_timer = Timer.new()
-			loop_timer.set_wait_time(0.01)
-			loop_timer.set_one_shot(false)
-			loop_timer.connect("timeout", _mqtt_client, "loop")
-			add_child(loop_timer)
-			loop_timer.start()
+	if rc == 0:
+		var loop_timer = Timer.new()
+		loop_timer.set_wait_time(0.01)
+		loop_timer.set_one_shot(false)
+		loop_timer.connect("timeout", _mqtt_client, "loop")
+		add_child(loop_timer)
+		loop_timer.start()
 
 
 func reason_code_string(rc: int) -> String:
